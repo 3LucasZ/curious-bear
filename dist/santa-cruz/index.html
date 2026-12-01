@@ -63,43 +63,18 @@
           <h2>One beach, two clocks</h2>
           <p>
             First question: what are "tides" and what does it mean by "low"
-            versus "high" tides? Tides is the sea level on average, not the
-            waves themself. It's mainly driven by gravity from the moon. As the
-            moon rotates around the earth and gets farther away from the water,
-            its gravitational pull is weaker and the water is pulled up less,
-            causing low tides. The individual waves themself move across that
-            tide (the average water level), so the tide contributes to large
-            waves.
+            versus "high" tides?
           </p>
           <p>
-            Swell is what we call wind-generated waves that have traveled away
-            from where they formed. A storm out in the Pacific can send swell
-            toward California even if the air at the beach feels calm. A sneaker
-            wave is the one that suddenly runs much farther up the beach than
-            the waves before it. That helped me understand why a beach advisory
-            could talk about swell even when my first instinct was to think
-            about the tide.
+            Tides is the sea level on average, not the waves themself. It's
+            mainly driven by gravity from the moon. As the moon rotates around
+            the earth and gets farther away from the water, its gravitational
+            pull is weaker and the water is pulled up less, causing low tides.
+            The individual waves themself move across that tide (the average
+            water level), so the tide contributes to large waves.
           </p>
-          <figure class="post-photo">
-            <img
-              src="sand_plant_beach.webp"
-              width="1440"
-              height="1287"
-              loading="lazy"
-              decoding="async"
-              alt="A wave explodes against a layered rock ledge beside a sandy beach"
-            />
-            <figcaption>Surf hitting the rocks at Sand Plant Beach.</figcaption>
-          </figure>
+
           <section class="experiment tide-widget" aria-labelledby="tide-title">
-            <h2 id="tide-title">Why are there two high tides?</h2>
-            <p>
-              The Moon pulls all of Earth toward it. The pull is strongest on
-              the near side and weakest on the far side. Compared with Earth’s
-              center, the near side is pulled toward the Moon a little more and
-              the far side a little less. That difference gives the idealized
-              ocean two bulges.
-            </p>
             <div class="tide-diagrams">
               <figure class="tide-panel">
                 <figcaption>Earth and Moon</figcaption>
@@ -128,8 +103,8 @@
                     <circle class="tide-beach" cx="162" cy="72" r="5" />
                   </g>
                   <circle class="tide-beach" cx="54" cy="138" r="4" />
-                  <text x="64" y="142">Beach</text>
-                  <text x="144" y="142">Arrows show the Moon’s pull</text>
+                  <text x="64" y="142">Santa Cruz</text>
+                  <!-- <text x="144" y="142">Arrows show the Moon’s pull</text> -->
                 </svg>
               </figure>
               <figure class="tide-panel">
@@ -175,38 +150,50 @@
                 disabled
               />
             </div>
+
             <p class="note">
-              The diagram exaggerates the bulges. In this model, the beach
-              passes through each bulge once in about 24 hours and 50 minutes.
-              Actual tide heights and times vary by coast.
               <a href="https://oceanservice.noaa.gov/facts/moon-tide.html"
                 >NOAA on local tide timing</a
               >.
             </p>
           </section>
+          <figure class="post-photo">
+            <img
+              src="sand_plant_beach.webp"
+              width="1440"
+              height="1287"
+              loading="lazy"
+              decoding="async"
+              alt="A wave explodes against a layered rock ledge beside a sandy beach"
+            />
+            <figcaption>Surf hitting the rocks at Sand Plant Beach.</figcaption>
+          </figure>
           <h2>How does wind move water?</h2>
           <p>
-            This was the question I got stuck on. I could repeat “wind causes
-            waves,” but I couldn’t picture a gust doing much to the ocean. Then
-            I thought about blowing across a bowl of water. A little push from
-            moving air is enough to make ripples. Scale that up to wind blowing
-            steadily for hours over a long stretch of open ocean, and it has
-            time and room to keep transferring energy into the waves.
+            Swell = wind-generated waves that have traveled far away from where
+            they formed. El Niño-fueled North Pacific storms are sending swells
+            toward Santa Cruz, even though there's little wind locally.
           </p>
           <p>
-            Once I could picture that, I wanted to turn up the wind and see what
-            happened. How much taller would the waves get? Would they come
-            faster?
+            Sneaker wave = wave that is much larger than other waves, caused by
+            swells.
+          </p>
+          <p>
+            Wind causes waves, but I can't imagine a gust doing much impact to
+            the ocean. However, at a much smaller scale, blowing across a bowl
+            of water indeed causes the water to ripple. Scaled up to a massive
+            gust of wind, we get massive ripples (waves).
+          </p>
+          <p>
+            Next question: how does the speed of the wind impact the wave? The
+            wave has a frequency and amplitude (like regular signals). There
+            should be a curve (like a Voltage Transfer Characteristic) derived
+            by math and physics that governs the waves.
           </p>
         </div>
         <section class="experiment" aria-labelledby="experiment-title">
-          <h2 id="experiment-title">Turn up the wind</h2>
-          <p>
-            This offshore model assumes steady wind over enough open water for
-            long enough for the waves to fully develop.
-          </p>
           <div class="controls">
-            <label for="wind">Sustained wind speed</label
+            <label for="wind">Wind speed</label
             ><output id="wind-value" for="wind">22 mph</output>
             <input
               id="wind"
@@ -222,20 +209,6 @@
             <div class="plot">
               <div class="plot-heading">
                 <h3>Wave height</h3>
-                <details class="wave-height-info">
-                  <summary
-                    aria-label="What does wave height mean in this chart?"
-                  >
-                    <span aria-hidden="true">i</span>
-                  </summary>
-                  <p>
-                    <strong>Significant wave height.</strong> Measure each wave
-                    from trough to crest, then average the tallest third. The
-                    model estimates this statistic from the wave energy spectrum
-                    as four times the standard deviation of the water surface
-                    elevation.
-                  </p>
-                </details>
               </div>
               <p class="value" id="height-value">
                 2.2 m <small>· 7.1 ft</small>
@@ -266,8 +239,12 @@
             </p></noscript
           >
           <p class="note">
-            Wind speed is measured 10 m above the surface. Period is the time
-            between crests at the most energetic frequency. Based on
+            <a href="https://en.wikipedia.org/wiki/Significant_wave_height"
+              >Significant wave height</a
+            >
+          </p>
+          <p class="note">
+            Based on:
             <a
               href="https://atoc.colorado.edu/~whan/ATOC5051/Online_Books/Stewart_pobook.pdf#page=294"
               >Robert H. Stewart’s
@@ -277,12 +254,7 @@
         </section>
         <div class="prose">
           <p>
-            Here’s the part I didn’t expect. In this model, doubling the wind
-            speed makes the waves about four times as tall and doubles the time
-            between crests. Bigger waves, arriving farther apart. The chart is
-            an idealized offshore example. The actual surf that day would take
-            more detective work, including where the swell came from and how it
-            changed as it reached shallower water.
+            Unexpected: 2x wind speed -> 4x taller waves, 2x slower frequency.
           </p>
           <figure class="post-photo">
             <img
@@ -295,11 +267,6 @@
             />
             <figcaption>Looking out over the seal haul-out.</figcaption>
           </figure>
-          <p>
-            Next time I’m at the beach, I want to pick a spot where I can see
-            the water and count the seconds between crests. I’d never thought to
-            measure the gaps before.
-          </p>
           <aside class="sources">
             <h2>Further reading</h2>
             <ul>
