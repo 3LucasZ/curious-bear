@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="From tides and a Santa Cruz beach advisory to an interactive chart of wind speed and wave height."
+    />
+    <title>Why were the waves so big in Santa Cruz? | Curious Bear</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../advisory.js" defer></script>
+    <script src="../tides.js" defer></script>
+    <script src="../waves.js" defer></script>
+  </head>
+  <body>
+    <header class="top wrap">
+      <a class="brand" href="../index.html"
+        ><span class="bear" aria-hidden="true"><i></i></span> Curious Bear</a
+      >
+      <nav aria-label="Main">
+        <a href="../index.html#posts">Posts</a
+        ><a href="../index.html#about">About</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <article>
+        <header class="post-head">
+          <h1>Why were the waves so big in Santa Cruz?</h1>
+        </header>
+        <figure class="cover">
+          <img
+            src="wilder_beach.jpg"
+            alt="White surf rolling into Wilder Beach beneath the coastal bluffs"
+          />
+          <figcaption>Wilder Beach, Santa Cruz.</figcaption>
+        </figure>
+        <div class="prose">
+          <p>
+            I saw a beach hazard statement / advisory thing as I entered Santa
+            Cruz. Apparently there are huge "sneaker" waves that come from time
+            to time which make it dangerous to be on the beach. I was a little
+            worried it would ruin my trip, but luckily it didn't close anything
+            and I was still able to see everything. In fact, it made the views
+            more breathtaking and showcased the power of nature. I saw some huge
+            waves for myself and started wondering... what causes these large
+            waves? What causes the waves, and what makes them large? Everything
+            has a cause and effect. In life, and especially in nature.
+          </p>
+          <figure class="post-photo">
+            <a href="beach_hazard_statement.png" id="advisory-preview"
+              ><img
+                src="beach_hazard_statement.png"
+                width="2330"
+                height="2086"
+                decoding="async"
+                alt="National Weather Service Beach Hazards Statement warning of sneaker waves, strong rip currents, and breaking waves of 15 to 20 feet."
+            /></a>
+            <figcaption>
+              Beach Hazards Statement from the National Weather Service.
+            </figcaption>
+          </figure>
+          <h2>One beach, two clocks</h2>
+          <p>
+            First question: what are "tides" and what does it mean by "low"
+            versus "high" tides? Tides is the sea level on average, not the
+            waves themself. It's mainly driven by gravity from the moon. As the
+            moon rotates around the earth and gets farther away from the water,
+            its gravitational pull is weaker and the water is pulled up less,
+            causing low tides. The individual waves themself move across that
+            tide (the average water level), so the tide contributes to large
+            waves.
+          </p>
+          <p>
+            Swell is what we call wind-generated waves that have traveled away
+            from where they formed. A storm out in the Pacific can send swell
+            toward California even if the air at the beach feels calm. A sneaker
+            wave is the one that suddenly runs much farther up the beach than
+            the waves before it. That helped me understand why a beach advisory
+            could talk about swell even when my first instinct was to think
+            about the tide.
+          </p>
+          <figure class="post-photo">
+            <img
+              src="sand_plant_beach.webp"
+              width="1440"
+              height="1287"
+              loading="lazy"
+              decoding="async"
+              alt="A wave explodes against a layered rock ledge beside a sandy beach"
+            />
+            <figcaption>Surf hitting the rocks at Sand Plant Beach.</figcaption>
+          </figure>
+          <section class="experiment tide-widget" aria-labelledby="tide-title">
+            <h2 id="tide-title">Why are there two high tides?</h2>
+            <p>
+              The Moon pulls all of Earth toward it. The pull is strongest on
+              the near side and weakest on the far side. Compared with Earth’s
+              center, the near side is pulled toward the Moon a little more and
+              the far side a little less. That difference gives the idealized
+              ocean two bulges.
+            </p>
+            <div class="tide-diagrams">
+              <figure class="tide-panel">
+                <figcaption>Earth and Moon</figcaption>
+                <svg
+                  viewBox="0 0 360 155"
+                  role="img"
+                  aria-label="A beach rotates with Earth through two idealized ocean bulges. Three arrows show the Moon's pull increasing from the far side to the near side."
+                >
+                  <ellipse
+                    class="tide-water"
+                    cx="122"
+                    cy="72"
+                    rx="76"
+                    ry="49"
+                  />
+                  <circle class="tide-earth" cx="122" cy="72" r="40" />
+                  <circle class="tide-moon" cx="305" cy="72" r="16" />
+                  <text x="305" y="108" text-anchor="middle">Moon</text>
+                  <g class="tide-forces">
+                    <path
+                      d="M82 72h15m-5-4 5 4-5 4 M122 72h24m-5-4 5 4-5 4 M162 72h34m-5-4 5 4-5 4"
+                    />
+                  </g>
+                  <g id="tide-beach">
+                    <path class="tide-beach-ray" d="M162 72h34" />
+                    <circle class="tide-beach" cx="162" cy="72" r="5" />
+                  </g>
+                  <circle class="tide-beach" cx="54" cy="138" r="4" />
+                  <text x="64" y="142">Beach</text>
+                  <text x="144" y="142">Arrows show the Moon’s pull</text>
+                </svg>
+              </figure>
+              <figure class="tide-panel">
+                <figcaption>Idealized tide</figcaption>
+                <svg
+                  viewBox="0 0 360 155"
+                  role="img"
+                  aria-label="Relative water level through one lunar day, showing two high and two low tides."
+                >
+                  <path
+                    class="tide-grid"
+                    d="M49 25h286 M49 65h286 M49 105h286"
+                  />
+                  <text x="39" y="29" text-anchor="end">High</text>
+                  <text x="39" y="109" text-anchor="end">Low</text>
+                  <polyline
+                    class="tide-curve"
+                    id="tide-curve"
+                    points="49,25 67,37 85,65 103,93 120.5,105 138,93 156,65 174,37 192,25 210,37 228,65 246,93 263.5,105 281,93 299,65 317,37 335,25"
+                  />
+                  <g id="tide-cursor" transform="translate(49 0)">
+                    <path class="tide-guide" d="M0 19v92" />
+                    <circle class="tide-beach" id="tide-point" cy="25" r="5" />
+                  </g>
+                  <text x="49" y="136">0h</text>
+                  <text x="192" y="136" text-anchor="middle">12h 25m</text>
+                  <text x="335" y="136" text-anchor="end">24h 50m</text>
+                </svg>
+              </figure>
+            </div>
+            <div class="controls tide-controls">
+              <label for="tide-time">Time into the lunar day</label>
+              <output for="tide-time" id="tide-readout"
+                >0h 00m · High tide</output
+              >
+              <input
+                id="tide-time"
+                type="range"
+                min="0"
+                max="1490"
+                step="1"
+                value="0"
+                disabled
+              />
+            </div>
+            <p class="note">
+              The diagram exaggerates the bulges. In this model, the beach
+              passes through each bulge once in about 24 hours and 50 minutes.
+              Actual tide heights and times vary by coast.
+              <a href="https://oceanservice.noaa.gov/facts/moon-tide.html"
+                >NOAA on local tide timing</a
+              >.
+            </p>
+          </section>
+          <h2>How does wind move water?</h2>
+          <p>
+            This was the question I got stuck on. I could repeat “wind causes
+            waves,” but I couldn’t picture a gust doing much to the ocean. Then
+            I thought about blowing across a bowl of water. A little push from
+            moving air is enough to make ripples. Scale that up to wind blowing
+            steadily for hours over a long stretch of open ocean, and it has
+            time and room to keep transferring energy into the waves.
+          </p>
+          <p>
+            Once I could picture that, I wanted to turn up the wind and see what
+            happened. How much taller would the waves get? Would they come
+            faster?
+          </p>
+        </div>
+        <section class="experiment" aria-labelledby="experiment-title">
+          <h2 id="experiment-title">Turn up the wind</h2>
+          <p>
+            This offshore model assumes steady wind over enough open water for
+            long enough for the waves to fully develop.
+          </p>
+          <div class="controls">
+            <label for="wind">Sustained wind speed</label
+            ><output id="wind-value" for="wind">22 mph</output>
+            <input
+              id="wind"
+              type="range"
+              min="10"
+              max="55"
+              value="22"
+              step="1"
+              disabled
+            />
+          </div>
+          <div class="panels">
+            <div class="plot">
+              <div class="plot-heading">
+                <h3>Wave height</h3>
+                <details class="wave-height-info">
+                  <summary
+                    aria-label="What does wave height mean in this chart?"
+                  >
+                    <span aria-hidden="true">i</span>
+                  </summary>
+                  <p>
+                    <strong>Significant wave height.</strong> Measure each wave
+                    from trough to crest, then average the tallest third. The
+                    model estimates this statistic from the wave energy spectrum
+                    as four times the standard deviation of the water surface
+                    elevation.
+                  </p>
+                </details>
+              </div>
+              <p class="value" id="height-value">
+                2.2 m <small>· 7.1 ft</small>
+              </p>
+              <canvas
+                id="height"
+                role="img"
+                aria-label="Modeled significant wave height increases with the square of wind speed."
+              ></canvas>
+            </div>
+            <div class="plot">
+              <h3>Dominant wave period</h3>
+              <p class="value" id="period-value">
+                7.4 s <small>· 0.136 Hz</small>
+              </p>
+              <canvas
+                id="period"
+                role="img"
+                aria-label="Modeled dominant wave period increases in proportion to wind speed."
+              ></canvas>
+            </div>
+          </div>
+          <noscript
+            ><p>
+              The interactive chart requires JavaScript. At 22 mph, the model
+              gives a wave height of about 2.2 m and a dominant period of about
+              7.4 seconds.
+            </p></noscript
+          >
+          <p class="note">
+            Wind speed is measured 10 m above the surface. Period is the time
+            between crests at the most energetic frequency. Based on
+            <a
+              href="https://atoc.colorado.edu/~whan/ATOC5051/Online_Books/Stewart_pobook.pdf#page=294"
+              >Robert H. Stewart’s
+              <cite>Introduction to Physical Oceanography</cite>, §16.4</a
+            >.
+          </p>
+        </section>
+        <div class="prose">
+          <p>
+            Here’s the part I didn’t expect. In this model, doubling the wind
+            speed makes the waves about four times as tall and doubles the time
+            between crests. Bigger waves, arriving farther apart. The chart is
+            an idealized offshore example. The actual surf that day would take
+            more detective work, including where the swell came from and how it
+            changed as it reached shallower water.
+          </p>
+          <figure class="post-photo">
+            <img
+              src="seal_haul_out_overlook.webp"
+              width="1440"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+              alt="Seals resting on a beach between steep coastal bluffs"
+            />
+            <figcaption>Looking out over the seal haul-out.</figcaption>
+          </figure>
+          <p>
+            Next time I’m at the beach, I want to pick a spot where I can see
+            the water and count the seconds between crests. I’d never thought to
+            measure the gaps before.
+          </p>
+          <aside class="sources">
+            <h2>Further reading</h2>
+            <ul>
+              <li>
+                <a href="https://oceanservice.noaa.gov/facts/tides.html"
+                  >NOAA Ocean Service on tides</a
+                >
+              </li>
+              <li>
+                <a href="https://oceanservice.noaa.gov/facts/wavesinocean.html"
+                  >NOAA Ocean Service on how waves form</a
+                >
+              </li>
+              <li>
+                <a href="https://www.weather.gov/safety/sneaker-waves"
+                  >National Weather Service on sneaker waves</a
+                >
+              </li>
+            </ul>
+          </aside>
+          <p><a href="../index.html#posts">Back to posts</a></p>
+        </div>
+      </article>
+    </main>
+    <footer class="wrap footer"><span>Curious Bear</span></footer>
+    <dialog
+      class="advisory-dialog"
+      id="advisory-dialog"
+      aria-labelledby="advisory-title"
+    >
+      <div class="advisory-toolbar">
+        <h2 id="advisory-title">Beach Hazards Statement</h2>
+        <form method="dialog">
+          <button
+            type="submit"
+            aria-label="Close Beach Hazards Statement"
+            autofocus
+          >
+            ×
+          </button>
+        </form>
+      </div>
+      <div class="advisory-image">
+        <img
+          width="2330"
+          height="2086"
+          alt="Archived National Weather Service advisory about sneaker waves, strong rip currents, and breaking waves of 15 to 20 feet."
+        />
+      </div>
+    </dialog>
+  </body>
+</html>
