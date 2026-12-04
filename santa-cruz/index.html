@@ -27,25 +27,29 @@
       <article>
         <header class="post-head">
           <h1>Why were the waves so big in Santa Cruz?</h1>
+          <p><time datetime="2026-12-01">December 1, 2026</time></p>
         </header>
         <figure class="cover">
           <img
             src="wilder_beach.jpg"
+            width="804"
+            height="651"
             alt="White surf rolling into Wilder Beach beneath the coastal bluffs"
           />
           <figcaption>Wilder Beach, Santa Cruz.</figcaption>
         </figure>
         <div class="prose">
           <p>
-            I saw a beach hazard statement / advisory thing as I entered Santa
-            Cruz. Apparently there are huge "sneaker" waves that come from time
-            to time which make it dangerous to be on the beach. I was a little
-            worried it would ruin my trip, but luckily it didn't close anything
-            and I was still able to see everything. In fact, it made the views
-            more breathtaking and showcased the power of nature. I saw some huge
-            waves for myself and started wondering... what causes these large
-            waves? What causes the waves, and what makes them large? Everything
-            has a cause and effect. In life, and especially in nature.
+            I saw an alarming beach hazard statement as I entered Santa Cruz.
+            Apparently there were huge "sneaker" waves that were coming
+            unpredictably which could sweep people into the ocean. I was a
+            little worried it would ruin our trip-- but luckily it didn't close
+            down the park and I was able to see everything. In fact, it made the
+            views more breathtaking and showcased the POWER of nature. I saw
+            some huge waves... but what causes them? I guess first, we'll have
+            to figure out what causes waves, then what makes them particularly
+            large? Everything has a cause and effect. In life, and especially in
+            nature.
           </p>
           <figure class="post-photo">
             <a href="beach_hazard_statement.png" id="advisory-preview"
@@ -60,103 +64,7 @@
               Beach Hazards Statement from the National Weather Service.
             </figcaption>
           </figure>
-          <h2>One beach, two clocks</h2>
-          <p>
-            First question: what are "tides" and what does it mean by "low"
-            versus "high" tides?
-          </p>
-          <p>
-            Tides is the sea level on average, not the waves themself. It's
-            mainly driven by gravity from the moon. As the moon rotates around
-            the earth and gets farther away from the water, its gravitational
-            pull is weaker and the water is pulled up less, causing low tides.
-            The individual waves themself move across that tide (the average
-            water level), so the tide contributes to large waves.
-          </p>
 
-          <section class="experiment tide-widget" aria-labelledby="tide-title">
-            <div class="tide-diagrams">
-              <figure class="tide-panel">
-                <figcaption>Earth and Moon</figcaption>
-                <svg
-                  viewBox="0 0 360 155"
-                  role="img"
-                  aria-label="A beach rotates with Earth through two idealized ocean bulges. Three arrows show the Moon's pull increasing from the far side to the near side."
-                >
-                  <ellipse
-                    class="tide-water"
-                    cx="122"
-                    cy="72"
-                    rx="76"
-                    ry="49"
-                  />
-                  <circle class="tide-earth" cx="122" cy="72" r="40" />
-                  <circle class="tide-moon" cx="305" cy="72" r="16" />
-                  <text x="305" y="108" text-anchor="middle">Moon</text>
-                  <g class="tide-forces">
-                    <path
-                      d="M82 72h15m-5-4 5 4-5 4 M122 72h24m-5-4 5 4-5 4 M162 72h34m-5-4 5 4-5 4"
-                    />
-                  </g>
-                  <g id="tide-beach">
-                    <path class="tide-beach-ray" d="M162 72h34" />
-                    <circle class="tide-beach" cx="162" cy="72" r="5" />
-                  </g>
-                  <circle class="tide-beach" cx="54" cy="138" r="4" />
-                  <text x="64" y="142">Santa Cruz</text>
-                  <!-- <text x="144" y="142">Arrows show the Moon’s pull</text> -->
-                </svg>
-              </figure>
-              <figure class="tide-panel">
-                <figcaption>Idealized tide</figcaption>
-                <svg
-                  viewBox="0 0 360 155"
-                  role="img"
-                  aria-label="Relative water level through one lunar day, showing two high and two low tides."
-                >
-                  <path
-                    class="tide-grid"
-                    d="M49 25h286 M49 65h286 M49 105h286"
-                  />
-                  <text x="39" y="29" text-anchor="end">High</text>
-                  <text x="39" y="109" text-anchor="end">Low</text>
-                  <polyline
-                    class="tide-curve"
-                    id="tide-curve"
-                    points="49,25 67,37 85,65 103,93 120.5,105 138,93 156,65 174,37 192,25 210,37 228,65 246,93 263.5,105 281,93 299,65 317,37 335,25"
-                  />
-                  <g id="tide-cursor" transform="translate(49 0)">
-                    <path class="tide-guide" d="M0 19v92" />
-                    <circle class="tide-beach" id="tide-point" cy="25" r="5" />
-                  </g>
-                  <text x="49" y="136">0h</text>
-                  <text x="192" y="136" text-anchor="middle">12h 25m</text>
-                  <text x="335" y="136" text-anchor="end">24h 50m</text>
-                </svg>
-              </figure>
-            </div>
-            <div class="controls tide-controls">
-              <label for="tide-time">Time into the lunar day</label>
-              <output for="tide-time" id="tide-readout"
-                >0h 00m · High tide</output
-              >
-              <input
-                id="tide-time"
-                type="range"
-                min="0"
-                max="1490"
-                step="1"
-                value="0"
-                disabled
-              />
-            </div>
-
-            <p class="note">
-              <a href="https://oceanservice.noaa.gov/facts/moon-tide.html"
-                >NOAA on local tide timing</a
-              >.
-            </p>
-          </section>
           <figure class="post-photo">
             <img
               src="sand_plant_beach.webp"
@@ -168,16 +76,7 @@
             />
             <figcaption>Surf hitting the rocks at Sand Plant Beach.</figcaption>
           </figure>
-          <h2>How does wind move water?</h2>
-          <p>
-            Swell = wind-generated waves that have traveled far away from where
-            they formed. El Niño-fueled North Pacific storms are sending swells
-            toward Santa Cruz, even though there's little wind locally.
-          </p>
-          <p>
-            Sneaker wave = wave that is much larger than other waves, caused by
-            swells.
-          </p>
+          <h2>Wave generation</h2>
           <p>
             Wind causes waves, but I can't imagine a gust doing much impact to
             the ocean. However, at a much smaller scale, blowing across a bowl
@@ -185,15 +84,15 @@
             gust of wind, we get massive ripples (waves).
           </p>
           <p>
-            Next question: how does the speed of the wind impact the wave? The
-            wave has a frequency and amplitude (like regular signals). There
-            should be a curve (like a Voltage Transfer Characteristic) derived
-            by math and physics that governs the waves.
+            How does the speed of the wind impact the wave? The waves seem to
+            have a frequency and amplitude (like regular signals). There should
+            be a curve (like a Voltage Transfer Characteristic) derived by math
+            and physics that governs the waves.
           </p>
         </div>
-        <section class="experiment" aria-labelledby="experiment-title">
+        <section class="experiment" aria-labelledby="wind-label">
           <div class="controls">
-            <label for="wind">Wind speed</label
+            <label for="wind" id="wind-label">Wind speed</label
             ><output id="wind-value" for="wind">22 mph</output>
             <input
               id="wind"
@@ -206,6 +105,26 @@
             />
           </div>
           <div class="panels">
+            <figure class="plot wave-preview" id="wave-preview" hidden>
+              <figcaption class="wave-preview-heading">
+                <h3>Traveling wave</h3>
+                <button
+                  type="button"
+                  id="wave-playback"
+                  aria-controls="wave-surface"
+                >
+                  Pause
+                </button>
+              </figcaption>
+              <canvas
+                id="wave-surface"
+                role="img"
+                aria-describedby="wave-preview-note"
+              ></canvas>
+              <p id="wave-preview-note">
+                Deep water · Vertical scale exaggerated
+              </p>
+            </figure>
             <div class="plot">
               <div class="plot-heading">
                 <h3>Wave height</h3>
@@ -220,7 +139,7 @@
               ></canvas>
             </div>
             <div class="plot">
-              <h3>Dominant wave period</h3>
+              <h3>Wave period</h3>
               <p class="value" id="period-value">
                 7.4 s <small>· 0.136 Hz</small>
               </p>
@@ -239,8 +158,8 @@
             </p></noscript
           >
           <p class="note">
-            <a href="https://en.wikipedia.org/wiki/Significant_wave_height"
-              >Significant wave height</a
+            <a href="https://www.ndbc.noaa.gov/faq/wavecalc.shtml"
+              >Significant wave height and dominant period</a
             >
           </p>
           <p class="note">
@@ -254,8 +173,178 @@
         </section>
         <div class="prose">
           <p>
-            Unexpected: 2x wind speed -> 4x taller waves, 2x slower frequency.
+            Unexpectedly, the wave height is approximately quadratic in terms of
+            wind speed and wave period is approximately linear. I hypothesized
+            it to be much more complicated e.g involving differential equations.
           </p>
+          <h2>Wave travel</h2>
+          <p>
+            The culprit is swell! Swell is wind-generated waves that have
+            traveled farrr away from where they formed. The El Niño-fueled North
+            Pacific storms are sending swells toward Santa Cruz, even though
+            there's not much wind locally. These cause the sneaker waves,
+            unpredictable waves that are much larger than the regular periodic
+            waves.
+          </p>
+          <h2>Tide</h2>
+          <p>
+            Tide is not what causes the beach hazards, but effects how across
+            the shore they happen.
+          </p>
+          <p>
+            Tides are the water height, not the waves themself. It's mainly
+            driven by the pulling force of gravity from the sun and moon. Thus,
+            it changes as the earth rotates as time goes forward. The sun's
+            effect on the tide is ~46% the strength of the moon's.
+          </p>
+
+          <section
+            class="experiment tide-widget"
+            aria-label="Earth, Moon, and observed tides"
+          >
+            <div class="tide-diagrams">
+              <figure class="tide-panel">
+                <figcaption>Santa Cruz relative to the Moon</figcaption>
+                <svg
+                  viewBox="0 20 360 135"
+                  role="img"
+                  aria-label="Schematic view from above the North Pole. Move the time slider to see the purple Santa Cruz marker rotate around Earth relative to the Moon."
+                >
+                  <circle class="tide-earth" cx="128" cy="78" r="40" />
+                  <circle class="tide-moon" cx="298" cy="78" r="16" />
+                  <circle
+                    class="tide-site-dot"
+                    id="tide-beach-position"
+                    cx="168"
+                    cy="78"
+                    r="5"
+                    transform="rotate(93.681 128 78)"
+                  />
+                  <text x="128" y="83" text-anchor="middle">Earth</text>
+                  <text x="298" y="114" text-anchor="middle">Moon</text>
+                  <circle class="tide-site-dot" cx="35" cy="141" r="5" />
+                  <text x="54" y="146">
+                    Santa Cruz ·
+                    <tspan id="tide-beach-angle" font-weight="650">94°</tspan>
+                    from lining up
+                  </text>
+                </svg>
+              </figure>
+              <div class="controls tide-controls">
+                <label for="tide-time">Local time (PST)</label>
+                <output for="tide-time" id="tide-readout"
+                  >12:00 AM PST · 2.67 ft</output
+                >
+                <input
+                  id="tide-time"
+                  type="range"
+                  min="0"
+                  max="239"
+                  step="1"
+                  value="0"
+                  aria-controls="tide-beach-position tide-cursor tide-component-cursor"
+                  disabled
+                />
+              </div>
+              <figure class="tide-panel">
+                <figcaption>
+                  Monterey Harbor water levels · December 1, 2026
+                </figcaption>
+                <svg
+                  viewBox="0 0 360 155"
+                  role="img"
+                  aria-label="Observed water levels in feet above mean lower low water, plotted against local time."
+                >
+                  <path
+                    class="tide-grid"
+                    d="M48 25h288 M48 45h288 M48 65h288 M48 85h288 M48 105h288"
+                  />
+                  <text x="38" y="18" text-anchor="end">ft</text>
+                  <text x="38" y="30" text-anchor="end">8</text>
+                  <text x="38" y="50" text-anchor="end">6</text>
+                  <text x="38" y="70" text-anchor="end">4</text>
+                  <text x="38" y="90" text-anchor="end">2</text>
+                  <text x="38" y="110" text-anchor="end">0</text>
+                  <polyline class="tide-curve" id="tide-curve" />
+                  <g id="tide-cursor" visibility="hidden">
+                    <path class="tide-guide" d="M0 25v80" />
+                    <circle class="tide-beach" id="tide-point" r="5" />
+                  </g>
+                  <text x="48" y="136" text-anchor="middle">12 AM</text>
+                  <text x="120" y="136" text-anchor="middle">6 AM</text>
+                  <text x="192" y="136" text-anchor="middle">Noon</text>
+                  <text x="264" y="136" text-anchor="middle">6 PM</text>
+                  <text x="336" y="136" text-anchor="middle">12 AM</text>
+                </svg>
+              </figure>
+              <figure class="tide-panel" id="tide-components" hidden>
+                <figcaption>Main lunar and solar tide components</figcaption>
+                <ul class="tide-component-key">
+                  <li class="tide-lunar">
+                    Moon (M₂) <span id="tide-lunar-value"></span>
+                  </li>
+                  <li class="tide-solar">
+                    Sun (S₂) <span id="tide-solar-value"></span>
+                  </li>
+                </ul>
+                <svg
+                  viewBox="0 0 360 125"
+                  role="img"
+                  aria-label="Modeled lunar and solar components in feet above or below zero, plotted against local time."
+                >
+                  <path class="tide-grid" d="M48 15h288 M48 85h288" />
+                  <path class="tide-zero" d="M48 50h288" />
+                  <text x="38" y="20" text-anchor="end">+2 ft</text>
+                  <text x="38" y="55" text-anchor="end">0</text>
+                  <text x="38" y="90" text-anchor="end">−2 ft</text>
+                  <polyline
+                    class="tide-component-line tide-lunar"
+                    id="tide-lunar-curve"
+                  />
+                  <polyline
+                    class="tide-component-line tide-solar"
+                    id="tide-solar-curve"
+                  />
+                  <g id="tide-component-cursor">
+                    <path class="tide-guide" d="M0 15v70" />
+                    <circle
+                      class="tide-component-marker tide-lunar"
+                      id="tide-lunar-point"
+                      r="4"
+                    />
+                    <circle
+                      class="tide-component-marker tide-solar"
+                      id="tide-solar-point"
+                      r="4"
+                    />
+                  </g>
+                  <text x="48" y="114" text-anchor="middle">12 AM</text>
+                  <text x="120" y="114" text-anchor="middle">6 AM</text>
+                  <text x="192" y="114" text-anchor="middle">Noon</text>
+                  <text x="264" y="114" text-anchor="middle">6 PM</text>
+                  <text x="336" y="114" text-anchor="middle">12 AM</text>
+                </svg>
+                <p class="tide-component-note">
+                  Modeled from
+                  <a
+                    href="https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/9413450/harcon.json?units=english"
+                    >NOAA’s Monterey harmonics</a
+                  >. Other components also affect the tide.
+                </p>
+              </figure>
+            </div>
+
+            <p class="note">
+              Santa Cruz marker based on Moon positions from
+              <a href="https://ssd.jpl.nasa.gov/horizons/">NASA/JPL Horizons</a
+              >.
+              <a
+                href="https://tidesandcurrents.noaa.gov/waterlevels.html?id=9413450&amp;bdate=20261201&amp;edate=20261201"
+                >NOAA station 9413450</a
+              >. Preliminary readings every six minutes, in feet relative to
+              mean lower low water.
+            </p>
+          </section>
           <figure class="post-photo">
             <img
               src="seal_haul_out_overlook.webp"
@@ -267,6 +356,12 @@
             />
             <figcaption>Looking out over the seal haul-out.</figcaption>
           </figure>
+          <p>
+            The seals are having a great time on shore, without of care how the
+            waves and tides work... lol :D
+          </p>
+          <p>That's all I have to say. See y'all next time!</p>
+          <p class="note">Photos by the Bear</p>
           <aside class="sources">
             <h2>Further reading</h2>
             <ul>
